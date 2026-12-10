@@ -18,7 +18,7 @@ typedef struct __mavlink_onboard_computer_info_t {
  uint8_t processor_threads; /*<  Number of logical processor threads (equals cores on ARM; 2x cores on x86 HyperThreading).*/
  uint8_t robot_type; /*<  Robot/vehicle platform type as reported by the firmware (Sensor_Status.vehicle).*/
  char software_version[16]; /*<  AvesCore software version string (git tag or abbreviated commit hash).*/
- char software_build_date[12]; /*<  Git commit date of the running software (YYYY-MM-DD).*/
+ char software_install_date[12]; /*<  Install date of the running software (YYYY-MM-DD), from the INSTALL_DATE file the .deb writes. Empty when unknown (no INSTALL_DATE file, e.g. a git checkout).*/
  char computer_name[32]; /*<  System hostname.*/
  char processor_model[24]; /*<  Processor model string. Jetson: device-tree model; x86: cpuinfo model name.*/
  char architecture[8]; /*<  CPU architecture string (e.g. aarch64, x86_64).*/
@@ -38,11 +38,11 @@ typedef struct __mavlink_onboard_computer_info_t {
 #define MAVLINK_MSG_ID_3364_LEN 250
 #define MAVLINK_MSG_ID_3364_MIN_LEN 250
 
-#define MAVLINK_MSG_ID_ONBOARD_COMPUTER_INFO_CRC 95
-#define MAVLINK_MSG_ID_3364_CRC 95
+#define MAVLINK_MSG_ID_ONBOARD_COMPUTER_INFO_CRC 235
+#define MAVLINK_MSG_ID_3364_CRC 235
 
 #define MAVLINK_MSG_ONBOARD_COMPUTER_INFO_FIELD_SOFTWARE_VERSION_LEN 16
-#define MAVLINK_MSG_ONBOARD_COMPUTER_INFO_FIELD_SOFTWARE_BUILD_DATE_LEN 12
+#define MAVLINK_MSG_ONBOARD_COMPUTER_INFO_FIELD_SOFTWARE_INSTALL_DATE_LEN 12
 #define MAVLINK_MSG_ONBOARD_COMPUTER_INFO_FIELD_COMPUTER_NAME_LEN 32
 #define MAVLINK_MSG_ONBOARD_COMPUTER_INFO_FIELD_PROCESSOR_MODEL_LEN 24
 #define MAVLINK_MSG_ONBOARD_COMPUTER_INFO_FIELD_ARCHITECTURE_LEN 8
@@ -72,7 +72,7 @@ typedef struct __mavlink_onboard_computer_info_t {
          { "processor_threads", NULL, MAVLINK_TYPE_UINT8_T, 0, 35, offsetof(mavlink_onboard_computer_info_t, processor_threads) }, \
          { "robot_type", NULL, MAVLINK_TYPE_UINT8_T, 0, 36, offsetof(mavlink_onboard_computer_info_t, robot_type) }, \
          { "software_version", NULL, MAVLINK_TYPE_CHAR, 16, 37, offsetof(mavlink_onboard_computer_info_t, software_version) }, \
-         { "software_build_date", NULL, MAVLINK_TYPE_CHAR, 12, 53, offsetof(mavlink_onboard_computer_info_t, software_build_date) }, \
+         { "software_install_date", NULL, MAVLINK_TYPE_CHAR, 12, 53, offsetof(mavlink_onboard_computer_info_t, software_install_date) }, \
          { "computer_name", NULL, MAVLINK_TYPE_CHAR, 32, 65, offsetof(mavlink_onboard_computer_info_t, computer_name) }, \
          { "processor_model", NULL, MAVLINK_TYPE_CHAR, 24, 97, offsetof(mavlink_onboard_computer_info_t, processor_model) }, \
          { "architecture", NULL, MAVLINK_TYPE_CHAR, 8, 121, offsetof(mavlink_onboard_computer_info_t, architecture) }, \
@@ -102,7 +102,7 @@ typedef struct __mavlink_onboard_computer_info_t {
          { "processor_threads", NULL, MAVLINK_TYPE_UINT8_T, 0, 35, offsetof(mavlink_onboard_computer_info_t, processor_threads) }, \
          { "robot_type", NULL, MAVLINK_TYPE_UINT8_T, 0, 36, offsetof(mavlink_onboard_computer_info_t, robot_type) }, \
          { "software_version", NULL, MAVLINK_TYPE_CHAR, 16, 37, offsetof(mavlink_onboard_computer_info_t, software_version) }, \
-         { "software_build_date", NULL, MAVLINK_TYPE_CHAR, 12, 53, offsetof(mavlink_onboard_computer_info_t, software_build_date) }, \
+         { "software_install_date", NULL, MAVLINK_TYPE_CHAR, 12, 53, offsetof(mavlink_onboard_computer_info_t, software_install_date) }, \
          { "computer_name", NULL, MAVLINK_TYPE_CHAR, 32, 65, offsetof(mavlink_onboard_computer_info_t, computer_name) }, \
          { "processor_model", NULL, MAVLINK_TYPE_CHAR, 24, 97, offsetof(mavlink_onboard_computer_info_t, processor_model) }, \
          { "architecture", NULL, MAVLINK_TYPE_CHAR, 8, 121, offsetof(mavlink_onboard_computer_info_t, architecture) }, \
@@ -136,7 +136,7 @@ typedef struct __mavlink_onboard_computer_info_t {
  * @param processor_threads  Number of logical processor threads (equals cores on ARM; 2x cores on x86 HyperThreading).
  * @param robot_type  Robot/vehicle platform type as reported by the firmware (Sensor_Status.vehicle).
  * @param software_version  AvesCore software version string (git tag or abbreviated commit hash).
- * @param software_build_date  Git commit date of the running software (YYYY-MM-DD).
+ * @param software_install_date  Install date of the running software (YYYY-MM-DD), from the INSTALL_DATE file the .deb writes. Empty when unknown (no INSTALL_DATE file, e.g. a git checkout).
  * @param computer_name  System hostname.
  * @param processor_model  Processor model string. Jetson: device-tree model; x86: cpuinfo model name.
  * @param architecture  CPU architecture string (e.g. aarch64, x86_64).
@@ -152,7 +152,7 @@ typedef struct __mavlink_onboard_computer_info_t {
  * @return length of the message in bytes (excluding serial stream start sign)
  */
 static inline uint16_t mavlink_msg_onboard_computer_info_pack(uint8_t system_id, uint8_t component_id, mavlink_message_t* msg,
-                               uint64_t time_usec, uint64_t uid, uint32_t total_memory, uint32_t total_storage, uint32_t total_operation_time, uint32_t boot_count, uint16_t processor_speed, uint8_t processor_cores, uint8_t processor_threads, uint8_t robot_type, const char *software_version, const char *software_build_date, const char *computer_name, const char *processor_model, const char *architecture, const char *mac_address, const char *ip_address, const char *os_distro, const char *kernel_version, const char *ros_distro, const char *l4t_version, const char *cuda_version, const char *jetpack_version, const char *robot_serial_number)
+                               uint64_t time_usec, uint64_t uid, uint32_t total_memory, uint32_t total_storage, uint32_t total_operation_time, uint32_t boot_count, uint16_t processor_speed, uint8_t processor_cores, uint8_t processor_threads, uint8_t robot_type, const char *software_version, const char *software_install_date, const char *computer_name, const char *processor_model, const char *architecture, const char *mac_address, const char *ip_address, const char *os_distro, const char *kernel_version, const char *ros_distro, const char *l4t_version, const char *cuda_version, const char *jetpack_version, const char *robot_serial_number)
 {
 #if MAVLINK_NEED_BYTE_SWAP || !MAVLINK_ALIGNED_FIELDS
     char buf[MAVLINK_MSG_ID_ONBOARD_COMPUTER_INFO_LEN];
@@ -167,7 +167,7 @@ static inline uint16_t mavlink_msg_onboard_computer_info_pack(uint8_t system_id,
     _mav_put_uint8_t(buf, 35, processor_threads);
     _mav_put_uint8_t(buf, 36, robot_type);
     _mav_put_char_array(buf, 37, software_version, 16);
-    _mav_put_char_array(buf, 53, software_build_date, 12);
+    _mav_put_char_array(buf, 53, software_install_date, 12);
     _mav_put_char_array(buf, 65, computer_name, 32);
     _mav_put_char_array(buf, 97, processor_model, 24);
     _mav_put_char_array(buf, 121, architecture, 8);
@@ -194,7 +194,7 @@ static inline uint16_t mavlink_msg_onboard_computer_info_pack(uint8_t system_id,
     packet.processor_threads = processor_threads;
     packet.robot_type = robot_type;
     mav_array_memcpy(packet.software_version, software_version, sizeof(char)*16);
-    mav_array_memcpy(packet.software_build_date, software_build_date, sizeof(char)*12);
+    mav_array_memcpy(packet.software_install_date, software_install_date, sizeof(char)*12);
     mav_array_memcpy(packet.computer_name, computer_name, sizeof(char)*32);
     mav_array_memcpy(packet.processor_model, processor_model, sizeof(char)*24);
     mav_array_memcpy(packet.architecture, architecture, sizeof(char)*8);
@@ -232,7 +232,7 @@ static inline uint16_t mavlink_msg_onboard_computer_info_pack(uint8_t system_id,
  * @param processor_threads  Number of logical processor threads (equals cores on ARM; 2x cores on x86 HyperThreading).
  * @param robot_type  Robot/vehicle platform type as reported by the firmware (Sensor_Status.vehicle).
  * @param software_version  AvesCore software version string (git tag or abbreviated commit hash).
- * @param software_build_date  Git commit date of the running software (YYYY-MM-DD).
+ * @param software_install_date  Install date of the running software (YYYY-MM-DD), from the INSTALL_DATE file the .deb writes. Empty when unknown (no INSTALL_DATE file, e.g. a git checkout).
  * @param computer_name  System hostname.
  * @param processor_model  Processor model string. Jetson: device-tree model; x86: cpuinfo model name.
  * @param architecture  CPU architecture string (e.g. aarch64, x86_64).
@@ -248,7 +248,7 @@ static inline uint16_t mavlink_msg_onboard_computer_info_pack(uint8_t system_id,
  * @return length of the message in bytes (excluding serial stream start sign)
  */
 static inline uint16_t mavlink_msg_onboard_computer_info_pack_status(uint8_t system_id, uint8_t component_id, mavlink_status_t *_status, mavlink_message_t* msg,
-                               uint64_t time_usec, uint64_t uid, uint32_t total_memory, uint32_t total_storage, uint32_t total_operation_time, uint32_t boot_count, uint16_t processor_speed, uint8_t processor_cores, uint8_t processor_threads, uint8_t robot_type, const char *software_version, const char *software_build_date, const char *computer_name, const char *processor_model, const char *architecture, const char *mac_address, const char *ip_address, const char *os_distro, const char *kernel_version, const char *ros_distro, const char *l4t_version, const char *cuda_version, const char *jetpack_version, const char *robot_serial_number)
+                               uint64_t time_usec, uint64_t uid, uint32_t total_memory, uint32_t total_storage, uint32_t total_operation_time, uint32_t boot_count, uint16_t processor_speed, uint8_t processor_cores, uint8_t processor_threads, uint8_t robot_type, const char *software_version, const char *software_install_date, const char *computer_name, const char *processor_model, const char *architecture, const char *mac_address, const char *ip_address, const char *os_distro, const char *kernel_version, const char *ros_distro, const char *l4t_version, const char *cuda_version, const char *jetpack_version, const char *robot_serial_number)
 {
 #if MAVLINK_NEED_BYTE_SWAP || !MAVLINK_ALIGNED_FIELDS
     char buf[MAVLINK_MSG_ID_ONBOARD_COMPUTER_INFO_LEN];
@@ -263,7 +263,7 @@ static inline uint16_t mavlink_msg_onboard_computer_info_pack_status(uint8_t sys
     _mav_put_uint8_t(buf, 35, processor_threads);
     _mav_put_uint8_t(buf, 36, robot_type);
     _mav_put_char_array(buf, 37, software_version, 16);
-    _mav_put_char_array(buf, 53, software_build_date, 12);
+    _mav_put_char_array(buf, 53, software_install_date, 12);
     _mav_put_char_array(buf, 65, computer_name, 32);
     _mav_put_char_array(buf, 97, processor_model, 24);
     _mav_put_char_array(buf, 121, architecture, 8);
@@ -290,7 +290,7 @@ static inline uint16_t mavlink_msg_onboard_computer_info_pack_status(uint8_t sys
     packet.processor_threads = processor_threads;
     packet.robot_type = robot_type;
     mav_array_memcpy(packet.software_version, software_version, sizeof(char)*16);
-    mav_array_memcpy(packet.software_build_date, software_build_date, sizeof(char)*12);
+    mav_array_memcpy(packet.software_install_date, software_install_date, sizeof(char)*12);
     mav_array_memcpy(packet.computer_name, computer_name, sizeof(char)*32);
     mav_array_memcpy(packet.processor_model, processor_model, sizeof(char)*24);
     mav_array_memcpy(packet.architecture, architecture, sizeof(char)*8);
@@ -331,7 +331,7 @@ static inline uint16_t mavlink_msg_onboard_computer_info_pack_status(uint8_t sys
  * @param processor_threads  Number of logical processor threads (equals cores on ARM; 2x cores on x86 HyperThreading).
  * @param robot_type  Robot/vehicle platform type as reported by the firmware (Sensor_Status.vehicle).
  * @param software_version  AvesCore software version string (git tag or abbreviated commit hash).
- * @param software_build_date  Git commit date of the running software (YYYY-MM-DD).
+ * @param software_install_date  Install date of the running software (YYYY-MM-DD), from the INSTALL_DATE file the .deb writes. Empty when unknown (no INSTALL_DATE file, e.g. a git checkout).
  * @param computer_name  System hostname.
  * @param processor_model  Processor model string. Jetson: device-tree model; x86: cpuinfo model name.
  * @param architecture  CPU architecture string (e.g. aarch64, x86_64).
@@ -348,7 +348,7 @@ static inline uint16_t mavlink_msg_onboard_computer_info_pack_status(uint8_t sys
  */
 static inline uint16_t mavlink_msg_onboard_computer_info_pack_chan(uint8_t system_id, uint8_t component_id, uint8_t chan,
                                mavlink_message_t* msg,
-                                   uint64_t time_usec,uint64_t uid,uint32_t total_memory,uint32_t total_storage,uint32_t total_operation_time,uint32_t boot_count,uint16_t processor_speed,uint8_t processor_cores,uint8_t processor_threads,uint8_t robot_type,const char *software_version,const char *software_build_date,const char *computer_name,const char *processor_model,const char *architecture,const char *mac_address,const char *ip_address,const char *os_distro,const char *kernel_version,const char *ros_distro,const char *l4t_version,const char *cuda_version,const char *jetpack_version,const char *robot_serial_number)
+                                   uint64_t time_usec,uint64_t uid,uint32_t total_memory,uint32_t total_storage,uint32_t total_operation_time,uint32_t boot_count,uint16_t processor_speed,uint8_t processor_cores,uint8_t processor_threads,uint8_t robot_type,const char *software_version,const char *software_install_date,const char *computer_name,const char *processor_model,const char *architecture,const char *mac_address,const char *ip_address,const char *os_distro,const char *kernel_version,const char *ros_distro,const char *l4t_version,const char *cuda_version,const char *jetpack_version,const char *robot_serial_number)
 {
 #if MAVLINK_NEED_BYTE_SWAP || !MAVLINK_ALIGNED_FIELDS
     char buf[MAVLINK_MSG_ID_ONBOARD_COMPUTER_INFO_LEN];
@@ -363,7 +363,7 @@ static inline uint16_t mavlink_msg_onboard_computer_info_pack_chan(uint8_t syste
     _mav_put_uint8_t(buf, 35, processor_threads);
     _mav_put_uint8_t(buf, 36, robot_type);
     _mav_put_char_array(buf, 37, software_version, 16);
-    _mav_put_char_array(buf, 53, software_build_date, 12);
+    _mav_put_char_array(buf, 53, software_install_date, 12);
     _mav_put_char_array(buf, 65, computer_name, 32);
     _mav_put_char_array(buf, 97, processor_model, 24);
     _mav_put_char_array(buf, 121, architecture, 8);
@@ -390,7 +390,7 @@ static inline uint16_t mavlink_msg_onboard_computer_info_pack_chan(uint8_t syste
     packet.processor_threads = processor_threads;
     packet.robot_type = robot_type;
     mav_array_memcpy(packet.software_version, software_version, sizeof(char)*16);
-    mav_array_memcpy(packet.software_build_date, software_build_date, sizeof(char)*12);
+    mav_array_memcpy(packet.software_install_date, software_install_date, sizeof(char)*12);
     mav_array_memcpy(packet.computer_name, computer_name, sizeof(char)*32);
     mav_array_memcpy(packet.processor_model, processor_model, sizeof(char)*24);
     mav_array_memcpy(packet.architecture, architecture, sizeof(char)*8);
@@ -420,7 +420,7 @@ static inline uint16_t mavlink_msg_onboard_computer_info_pack_chan(uint8_t syste
  */
 static inline uint16_t mavlink_msg_onboard_computer_info_encode(uint8_t system_id, uint8_t component_id, mavlink_message_t* msg, const mavlink_onboard_computer_info_t* onboard_computer_info)
 {
-    return mavlink_msg_onboard_computer_info_pack(system_id, component_id, msg, onboard_computer_info->time_usec, onboard_computer_info->uid, onboard_computer_info->total_memory, onboard_computer_info->total_storage, onboard_computer_info->total_operation_time, onboard_computer_info->boot_count, onboard_computer_info->processor_speed, onboard_computer_info->processor_cores, onboard_computer_info->processor_threads, onboard_computer_info->robot_type, onboard_computer_info->software_version, onboard_computer_info->software_build_date, onboard_computer_info->computer_name, onboard_computer_info->processor_model, onboard_computer_info->architecture, onboard_computer_info->mac_address, onboard_computer_info->ip_address, onboard_computer_info->os_distro, onboard_computer_info->kernel_version, onboard_computer_info->ros_distro, onboard_computer_info->l4t_version, onboard_computer_info->cuda_version, onboard_computer_info->jetpack_version, onboard_computer_info->robot_serial_number);
+    return mavlink_msg_onboard_computer_info_pack(system_id, component_id, msg, onboard_computer_info->time_usec, onboard_computer_info->uid, onboard_computer_info->total_memory, onboard_computer_info->total_storage, onboard_computer_info->total_operation_time, onboard_computer_info->boot_count, onboard_computer_info->processor_speed, onboard_computer_info->processor_cores, onboard_computer_info->processor_threads, onboard_computer_info->robot_type, onboard_computer_info->software_version, onboard_computer_info->software_install_date, onboard_computer_info->computer_name, onboard_computer_info->processor_model, onboard_computer_info->architecture, onboard_computer_info->mac_address, onboard_computer_info->ip_address, onboard_computer_info->os_distro, onboard_computer_info->kernel_version, onboard_computer_info->ros_distro, onboard_computer_info->l4t_version, onboard_computer_info->cuda_version, onboard_computer_info->jetpack_version, onboard_computer_info->robot_serial_number);
 }
 
 /**
@@ -434,7 +434,7 @@ static inline uint16_t mavlink_msg_onboard_computer_info_encode(uint8_t system_i
  */
 static inline uint16_t mavlink_msg_onboard_computer_info_encode_chan(uint8_t system_id, uint8_t component_id, uint8_t chan, mavlink_message_t* msg, const mavlink_onboard_computer_info_t* onboard_computer_info)
 {
-    return mavlink_msg_onboard_computer_info_pack_chan(system_id, component_id, chan, msg, onboard_computer_info->time_usec, onboard_computer_info->uid, onboard_computer_info->total_memory, onboard_computer_info->total_storage, onboard_computer_info->total_operation_time, onboard_computer_info->boot_count, onboard_computer_info->processor_speed, onboard_computer_info->processor_cores, onboard_computer_info->processor_threads, onboard_computer_info->robot_type, onboard_computer_info->software_version, onboard_computer_info->software_build_date, onboard_computer_info->computer_name, onboard_computer_info->processor_model, onboard_computer_info->architecture, onboard_computer_info->mac_address, onboard_computer_info->ip_address, onboard_computer_info->os_distro, onboard_computer_info->kernel_version, onboard_computer_info->ros_distro, onboard_computer_info->l4t_version, onboard_computer_info->cuda_version, onboard_computer_info->jetpack_version, onboard_computer_info->robot_serial_number);
+    return mavlink_msg_onboard_computer_info_pack_chan(system_id, component_id, chan, msg, onboard_computer_info->time_usec, onboard_computer_info->uid, onboard_computer_info->total_memory, onboard_computer_info->total_storage, onboard_computer_info->total_operation_time, onboard_computer_info->boot_count, onboard_computer_info->processor_speed, onboard_computer_info->processor_cores, onboard_computer_info->processor_threads, onboard_computer_info->robot_type, onboard_computer_info->software_version, onboard_computer_info->software_install_date, onboard_computer_info->computer_name, onboard_computer_info->processor_model, onboard_computer_info->architecture, onboard_computer_info->mac_address, onboard_computer_info->ip_address, onboard_computer_info->os_distro, onboard_computer_info->kernel_version, onboard_computer_info->ros_distro, onboard_computer_info->l4t_version, onboard_computer_info->cuda_version, onboard_computer_info->jetpack_version, onboard_computer_info->robot_serial_number);
 }
 
 /**
@@ -448,7 +448,7 @@ static inline uint16_t mavlink_msg_onboard_computer_info_encode_chan(uint8_t sys
  */
 static inline uint16_t mavlink_msg_onboard_computer_info_encode_status(uint8_t system_id, uint8_t component_id, mavlink_status_t* _status, mavlink_message_t* msg, const mavlink_onboard_computer_info_t* onboard_computer_info)
 {
-    return mavlink_msg_onboard_computer_info_pack_status(system_id, component_id, _status, msg,  onboard_computer_info->time_usec, onboard_computer_info->uid, onboard_computer_info->total_memory, onboard_computer_info->total_storage, onboard_computer_info->total_operation_time, onboard_computer_info->boot_count, onboard_computer_info->processor_speed, onboard_computer_info->processor_cores, onboard_computer_info->processor_threads, onboard_computer_info->robot_type, onboard_computer_info->software_version, onboard_computer_info->software_build_date, onboard_computer_info->computer_name, onboard_computer_info->processor_model, onboard_computer_info->architecture, onboard_computer_info->mac_address, onboard_computer_info->ip_address, onboard_computer_info->os_distro, onboard_computer_info->kernel_version, onboard_computer_info->ros_distro, onboard_computer_info->l4t_version, onboard_computer_info->cuda_version, onboard_computer_info->jetpack_version, onboard_computer_info->robot_serial_number);
+    return mavlink_msg_onboard_computer_info_pack_status(system_id, component_id, _status, msg,  onboard_computer_info->time_usec, onboard_computer_info->uid, onboard_computer_info->total_memory, onboard_computer_info->total_storage, onboard_computer_info->total_operation_time, onboard_computer_info->boot_count, onboard_computer_info->processor_speed, onboard_computer_info->processor_cores, onboard_computer_info->processor_threads, onboard_computer_info->robot_type, onboard_computer_info->software_version, onboard_computer_info->software_install_date, onboard_computer_info->computer_name, onboard_computer_info->processor_model, onboard_computer_info->architecture, onboard_computer_info->mac_address, onboard_computer_info->ip_address, onboard_computer_info->os_distro, onboard_computer_info->kernel_version, onboard_computer_info->ros_distro, onboard_computer_info->l4t_version, onboard_computer_info->cuda_version, onboard_computer_info->jetpack_version, onboard_computer_info->robot_serial_number);
 }
 
 /**
@@ -466,7 +466,7 @@ static inline uint16_t mavlink_msg_onboard_computer_info_encode_status(uint8_t s
  * @param processor_threads  Number of logical processor threads (equals cores on ARM; 2x cores on x86 HyperThreading).
  * @param robot_type  Robot/vehicle platform type as reported by the firmware (Sensor_Status.vehicle).
  * @param software_version  AvesCore software version string (git tag or abbreviated commit hash).
- * @param software_build_date  Git commit date of the running software (YYYY-MM-DD).
+ * @param software_install_date  Install date of the running software (YYYY-MM-DD), from the INSTALL_DATE file the .deb writes. Empty when unknown (no INSTALL_DATE file, e.g. a git checkout).
  * @param computer_name  System hostname.
  * @param processor_model  Processor model string. Jetson: device-tree model; x86: cpuinfo model name.
  * @param architecture  CPU architecture string (e.g. aarch64, x86_64).
@@ -482,7 +482,7 @@ static inline uint16_t mavlink_msg_onboard_computer_info_encode_status(uint8_t s
  */
 #ifdef MAVLINK_USE_CONVENIENCE_FUNCTIONS
 
-static inline void mavlink_msg_onboard_computer_info_send(mavlink_channel_t chan, uint64_t time_usec, uint64_t uid, uint32_t total_memory, uint32_t total_storage, uint32_t total_operation_time, uint32_t boot_count, uint16_t processor_speed, uint8_t processor_cores, uint8_t processor_threads, uint8_t robot_type, const char *software_version, const char *software_build_date, const char *computer_name, const char *processor_model, const char *architecture, const char *mac_address, const char *ip_address, const char *os_distro, const char *kernel_version, const char *ros_distro, const char *l4t_version, const char *cuda_version, const char *jetpack_version, const char *robot_serial_number)
+static inline void mavlink_msg_onboard_computer_info_send(mavlink_channel_t chan, uint64_t time_usec, uint64_t uid, uint32_t total_memory, uint32_t total_storage, uint32_t total_operation_time, uint32_t boot_count, uint16_t processor_speed, uint8_t processor_cores, uint8_t processor_threads, uint8_t robot_type, const char *software_version, const char *software_install_date, const char *computer_name, const char *processor_model, const char *architecture, const char *mac_address, const char *ip_address, const char *os_distro, const char *kernel_version, const char *ros_distro, const char *l4t_version, const char *cuda_version, const char *jetpack_version, const char *robot_serial_number)
 {
 #if MAVLINK_NEED_BYTE_SWAP || !MAVLINK_ALIGNED_FIELDS
     char buf[MAVLINK_MSG_ID_ONBOARD_COMPUTER_INFO_LEN];
@@ -497,7 +497,7 @@ static inline void mavlink_msg_onboard_computer_info_send(mavlink_channel_t chan
     _mav_put_uint8_t(buf, 35, processor_threads);
     _mav_put_uint8_t(buf, 36, robot_type);
     _mav_put_char_array(buf, 37, software_version, 16);
-    _mav_put_char_array(buf, 53, software_build_date, 12);
+    _mav_put_char_array(buf, 53, software_install_date, 12);
     _mav_put_char_array(buf, 65, computer_name, 32);
     _mav_put_char_array(buf, 97, processor_model, 24);
     _mav_put_char_array(buf, 121, architecture, 8);
@@ -524,7 +524,7 @@ static inline void mavlink_msg_onboard_computer_info_send(mavlink_channel_t chan
     packet.processor_threads = processor_threads;
     packet.robot_type = robot_type;
     mav_array_memcpy(packet.software_version, software_version, sizeof(char)*16);
-    mav_array_memcpy(packet.software_build_date, software_build_date, sizeof(char)*12);
+    mav_array_memcpy(packet.software_install_date, software_install_date, sizeof(char)*12);
     mav_array_memcpy(packet.computer_name, computer_name, sizeof(char)*32);
     mav_array_memcpy(packet.processor_model, processor_model, sizeof(char)*24);
     mav_array_memcpy(packet.architecture, architecture, sizeof(char)*8);
@@ -549,7 +549,7 @@ static inline void mavlink_msg_onboard_computer_info_send(mavlink_channel_t chan
 static inline void mavlink_msg_onboard_computer_info_send_struct(mavlink_channel_t chan, const mavlink_onboard_computer_info_t* onboard_computer_info)
 {
 #if MAVLINK_NEED_BYTE_SWAP || !MAVLINK_ALIGNED_FIELDS
-    mavlink_msg_onboard_computer_info_send(chan, onboard_computer_info->time_usec, onboard_computer_info->uid, onboard_computer_info->total_memory, onboard_computer_info->total_storage, onboard_computer_info->total_operation_time, onboard_computer_info->boot_count, onboard_computer_info->processor_speed, onboard_computer_info->processor_cores, onboard_computer_info->processor_threads, onboard_computer_info->robot_type, onboard_computer_info->software_version, onboard_computer_info->software_build_date, onboard_computer_info->computer_name, onboard_computer_info->processor_model, onboard_computer_info->architecture, onboard_computer_info->mac_address, onboard_computer_info->ip_address, onboard_computer_info->os_distro, onboard_computer_info->kernel_version, onboard_computer_info->ros_distro, onboard_computer_info->l4t_version, onboard_computer_info->cuda_version, onboard_computer_info->jetpack_version, onboard_computer_info->robot_serial_number);
+    mavlink_msg_onboard_computer_info_send(chan, onboard_computer_info->time_usec, onboard_computer_info->uid, onboard_computer_info->total_memory, onboard_computer_info->total_storage, onboard_computer_info->total_operation_time, onboard_computer_info->boot_count, onboard_computer_info->processor_speed, onboard_computer_info->processor_cores, onboard_computer_info->processor_threads, onboard_computer_info->robot_type, onboard_computer_info->software_version, onboard_computer_info->software_install_date, onboard_computer_info->computer_name, onboard_computer_info->processor_model, onboard_computer_info->architecture, onboard_computer_info->mac_address, onboard_computer_info->ip_address, onboard_computer_info->os_distro, onboard_computer_info->kernel_version, onboard_computer_info->ros_distro, onboard_computer_info->l4t_version, onboard_computer_info->cuda_version, onboard_computer_info->jetpack_version, onboard_computer_info->robot_serial_number);
 #else
     _mav_finalize_message_chan_send(chan, MAVLINK_MSG_ID_ONBOARD_COMPUTER_INFO, (const char *)onboard_computer_info, MAVLINK_MSG_ID_ONBOARD_COMPUTER_INFO_MIN_LEN, MAVLINK_MSG_ID_ONBOARD_COMPUTER_INFO_LEN, MAVLINK_MSG_ID_ONBOARD_COMPUTER_INFO_CRC);
 #endif
@@ -563,7 +563,7 @@ static inline void mavlink_msg_onboard_computer_info_send_struct(mavlink_channel
   is usually the receive buffer for the channel, and allows a reply to an
   incoming message with minimum stack space usage.
  */
-static inline void mavlink_msg_onboard_computer_info_send_buf(mavlink_message_t *msgbuf, mavlink_channel_t chan,  uint64_t time_usec, uint64_t uid, uint32_t total_memory, uint32_t total_storage, uint32_t total_operation_time, uint32_t boot_count, uint16_t processor_speed, uint8_t processor_cores, uint8_t processor_threads, uint8_t robot_type, const char *software_version, const char *software_build_date, const char *computer_name, const char *processor_model, const char *architecture, const char *mac_address, const char *ip_address, const char *os_distro, const char *kernel_version, const char *ros_distro, const char *l4t_version, const char *cuda_version, const char *jetpack_version, const char *robot_serial_number)
+static inline void mavlink_msg_onboard_computer_info_send_buf(mavlink_message_t *msgbuf, mavlink_channel_t chan,  uint64_t time_usec, uint64_t uid, uint32_t total_memory, uint32_t total_storage, uint32_t total_operation_time, uint32_t boot_count, uint16_t processor_speed, uint8_t processor_cores, uint8_t processor_threads, uint8_t robot_type, const char *software_version, const char *software_install_date, const char *computer_name, const char *processor_model, const char *architecture, const char *mac_address, const char *ip_address, const char *os_distro, const char *kernel_version, const char *ros_distro, const char *l4t_version, const char *cuda_version, const char *jetpack_version, const char *robot_serial_number)
 {
 #if MAVLINK_NEED_BYTE_SWAP || !MAVLINK_ALIGNED_FIELDS
     char *buf = (char *)msgbuf;
@@ -578,7 +578,7 @@ static inline void mavlink_msg_onboard_computer_info_send_buf(mavlink_message_t 
     _mav_put_uint8_t(buf, 35, processor_threads);
     _mav_put_uint8_t(buf, 36, robot_type);
     _mav_put_char_array(buf, 37, software_version, 16);
-    _mav_put_char_array(buf, 53, software_build_date, 12);
+    _mav_put_char_array(buf, 53, software_install_date, 12);
     _mav_put_char_array(buf, 65, computer_name, 32);
     _mav_put_char_array(buf, 97, processor_model, 24);
     _mav_put_char_array(buf, 121, architecture, 8);
@@ -605,7 +605,7 @@ static inline void mavlink_msg_onboard_computer_info_send_buf(mavlink_message_t 
     packet->processor_threads = processor_threads;
     packet->robot_type = robot_type;
     mav_array_memcpy(packet->software_version, software_version, sizeof(char)*16);
-    mav_array_memcpy(packet->software_build_date, software_build_date, sizeof(char)*12);
+    mav_array_memcpy(packet->software_install_date, software_install_date, sizeof(char)*12);
     mav_array_memcpy(packet->computer_name, computer_name, sizeof(char)*32);
     mav_array_memcpy(packet->processor_model, processor_model, sizeof(char)*24);
     mav_array_memcpy(packet->architecture, architecture, sizeof(char)*8);
@@ -739,13 +739,13 @@ static inline uint16_t mavlink_msg_onboard_computer_info_get_software_version(co
 }
 
 /**
- * @brief Get field software_build_date from onboard_computer_info message
+ * @brief Get field software_install_date from onboard_computer_info message
  *
- * @return  Git commit date of the running software (YYYY-MM-DD).
+ * @return  Install date of the running software (YYYY-MM-DD), from the INSTALL_DATE file the .deb writes. Empty when unknown (no INSTALL_DATE file, e.g. a git checkout).
  */
-static inline uint16_t mavlink_msg_onboard_computer_info_get_software_build_date(const mavlink_message_t* msg, char *software_build_date)
+static inline uint16_t mavlink_msg_onboard_computer_info_get_software_install_date(const mavlink_message_t* msg, char *software_install_date)
 {
-    return _MAV_RETURN_char_array(msg, software_build_date, 12,  53);
+    return _MAV_RETURN_char_array(msg, software_install_date, 12,  53);
 }
 
 /**
@@ -888,7 +888,7 @@ static inline void mavlink_msg_onboard_computer_info_decode(const mavlink_messag
     onboard_computer_info->processor_threads = mavlink_msg_onboard_computer_info_get_processor_threads(msg);
     onboard_computer_info->robot_type = mavlink_msg_onboard_computer_info_get_robot_type(msg);
     mavlink_msg_onboard_computer_info_get_software_version(msg, onboard_computer_info->software_version);
-    mavlink_msg_onboard_computer_info_get_software_build_date(msg, onboard_computer_info->software_build_date);
+    mavlink_msg_onboard_computer_info_get_software_install_date(msg, onboard_computer_info->software_install_date);
     mavlink_msg_onboard_computer_info_get_computer_name(msg, onboard_computer_info->computer_name);
     mavlink_msg_onboard_computer_info_get_processor_model(msg, onboard_computer_info->processor_model);
     mavlink_msg_onboard_computer_info_get_architecture(msg, onboard_computer_info->architecture);
