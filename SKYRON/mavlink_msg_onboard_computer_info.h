@@ -5,7 +5,7 @@
 
 #define MAVLINK_MSG_ID_ONBOARD_COMPUTER_INFO 3364
 
-
+MAVPACKED(
 typedef struct __mavlink_onboard_computer_info_t {
  uint64_t time_usec; /*< [us] Timestamp (UNIX Epoch, microseconds). Converted from ROS Time at send.*/
  uint64_t uid; /*<  Unique hardware identifier. Jetson: device-tree fuse-burned serial; x86: DMI product serial hash. Stable across OS reinstalls.*/
@@ -31,11 +31,12 @@ typedef struct __mavlink_onboard_computer_info_t {
  char cuda_version[10]; /*<  CUDA toolkit version (e.g. 12.6.11). Empty string if CUDA not installed.*/
  char jetpack_version[8]; /*<  NVIDIA JetPack SDK version (e.g. 6.1). Derived from installed nvidia-jetpack package. Empty string on non-Jetson platforms.*/
  char robot_serial_number[11]; /*<  Robot serial number (format XX#####YY, e.g. SN55555BB). Read from ~/records/config/robot_serial_number. Empty string if not provisioned.*/
-} mavlink_onboard_computer_info_t;
+ uint32_t total_operation_distance; /*< [cm] Cumulative distance travelled in centimetres across all boots, all directions added up. Persisted across reboots.*/
+}) mavlink_onboard_computer_info_t;
 
-#define MAVLINK_MSG_ID_ONBOARD_COMPUTER_INFO_LEN 250
+#define MAVLINK_MSG_ID_ONBOARD_COMPUTER_INFO_LEN 254
 #define MAVLINK_MSG_ID_ONBOARD_COMPUTER_INFO_MIN_LEN 250
-#define MAVLINK_MSG_ID_3364_LEN 250
+#define MAVLINK_MSG_ID_3364_LEN 254
 #define MAVLINK_MSG_ID_3364_MIN_LEN 250
 
 #define MAVLINK_MSG_ID_ONBOARD_COMPUTER_INFO_CRC 235
@@ -60,7 +61,7 @@ typedef struct __mavlink_onboard_computer_info_t {
 #define MAVLINK_MESSAGE_INFO_ONBOARD_COMPUTER_INFO { \
     3364, \
     "ONBOARD_COMPUTER_INFO", \
-    24, \
+    25, \
     {  { "time_usec", NULL, MAVLINK_TYPE_UINT64_T, 0, 0, offsetof(mavlink_onboard_computer_info_t, time_usec) }, \
          { "uid", NULL, MAVLINK_TYPE_UINT64_T, 0, 8, offsetof(mavlink_onboard_computer_info_t, uid) }, \
          { "total_memory", NULL, MAVLINK_TYPE_UINT32_T, 0, 16, offsetof(mavlink_onboard_computer_info_t, total_memory) }, \
@@ -85,12 +86,13 @@ typedef struct __mavlink_onboard_computer_info_t {
          { "cuda_version", NULL, MAVLINK_TYPE_CHAR, 10, 221, offsetof(mavlink_onboard_computer_info_t, cuda_version) }, \
          { "jetpack_version", NULL, MAVLINK_TYPE_CHAR, 8, 231, offsetof(mavlink_onboard_computer_info_t, jetpack_version) }, \
          { "robot_serial_number", NULL, MAVLINK_TYPE_CHAR, 11, 239, offsetof(mavlink_onboard_computer_info_t, robot_serial_number) }, \
+         { "total_operation_distance", NULL, MAVLINK_TYPE_UINT32_T, 0, 250, offsetof(mavlink_onboard_computer_info_t, total_operation_distance) }, \
          } \
 }
 #else
 #define MAVLINK_MESSAGE_INFO_ONBOARD_COMPUTER_INFO { \
     "ONBOARD_COMPUTER_INFO", \
-    24, \
+    25, \
     {  { "time_usec", NULL, MAVLINK_TYPE_UINT64_T, 0, 0, offsetof(mavlink_onboard_computer_info_t, time_usec) }, \
          { "uid", NULL, MAVLINK_TYPE_UINT64_T, 0, 8, offsetof(mavlink_onboard_computer_info_t, uid) }, \
          { "total_memory", NULL, MAVLINK_TYPE_UINT32_T, 0, 16, offsetof(mavlink_onboard_computer_info_t, total_memory) }, \
@@ -115,6 +117,7 @@ typedef struct __mavlink_onboard_computer_info_t {
          { "cuda_version", NULL, MAVLINK_TYPE_CHAR, 10, 221, offsetof(mavlink_onboard_computer_info_t, cuda_version) }, \
          { "jetpack_version", NULL, MAVLINK_TYPE_CHAR, 8, 231, offsetof(mavlink_onboard_computer_info_t, jetpack_version) }, \
          { "robot_serial_number", NULL, MAVLINK_TYPE_CHAR, 11, 239, offsetof(mavlink_onboard_computer_info_t, robot_serial_number) }, \
+         { "total_operation_distance", NULL, MAVLINK_TYPE_UINT32_T, 0, 250, offsetof(mavlink_onboard_computer_info_t, total_operation_distance) }, \
          } \
 }
 #endif
@@ -149,10 +152,11 @@ typedef struct __mavlink_onboard_computer_info_t {
  * @param cuda_version  CUDA toolkit version (e.g. 12.6.11). Empty string if CUDA not installed.
  * @param jetpack_version  NVIDIA JetPack SDK version (e.g. 6.1). Derived from installed nvidia-jetpack package. Empty string on non-Jetson platforms.
  * @param robot_serial_number  Robot serial number (format XX#####YY, e.g. SN55555BB). Read from ~/records/config/robot_serial_number. Empty string if not provisioned.
+ * @param total_operation_distance [cm] Cumulative distance travelled in centimetres across all boots, all directions added up. Persisted across reboots.
  * @return length of the message in bytes (excluding serial stream start sign)
  */
 static inline uint16_t mavlink_msg_onboard_computer_info_pack(uint8_t system_id, uint8_t component_id, mavlink_message_t* msg,
-                               uint64_t time_usec, uint64_t uid, uint32_t total_memory, uint32_t total_storage, uint32_t total_operation_time, uint32_t boot_count, uint16_t processor_speed, uint8_t processor_cores, uint8_t processor_threads, uint8_t robot_type, const char *software_version, const char *software_install_date, const char *computer_name, const char *processor_model, const char *architecture, const char *mac_address, const char *ip_address, const char *os_distro, const char *kernel_version, const char *ros_distro, const char *l4t_version, const char *cuda_version, const char *jetpack_version, const char *robot_serial_number)
+                               uint64_t time_usec, uint64_t uid, uint32_t total_memory, uint32_t total_storage, uint32_t total_operation_time, uint32_t boot_count, uint16_t processor_speed, uint8_t processor_cores, uint8_t processor_threads, uint8_t robot_type, const char *software_version, const char *software_install_date, const char *computer_name, const char *processor_model, const char *architecture, const char *mac_address, const char *ip_address, const char *os_distro, const char *kernel_version, const char *ros_distro, const char *l4t_version, const char *cuda_version, const char *jetpack_version, const char *robot_serial_number, uint32_t total_operation_distance)
 {
 #if MAVLINK_NEED_BYTE_SWAP || !MAVLINK_ALIGNED_FIELDS
     char buf[MAVLINK_MSG_ID_ONBOARD_COMPUTER_INFO_LEN];
@@ -166,6 +170,7 @@ static inline uint16_t mavlink_msg_onboard_computer_info_pack(uint8_t system_id,
     _mav_put_uint8_t(buf, 34, processor_cores);
     _mav_put_uint8_t(buf, 35, processor_threads);
     _mav_put_uint8_t(buf, 36, robot_type);
+    _mav_put_uint32_t(buf, 250, total_operation_distance);
     _mav_put_char_array(buf, 37, software_version, 16);
     _mav_put_char_array(buf, 53, software_install_date, 12);
     _mav_put_char_array(buf, 65, computer_name, 32);
@@ -193,6 +198,7 @@ static inline uint16_t mavlink_msg_onboard_computer_info_pack(uint8_t system_id,
     packet.processor_cores = processor_cores;
     packet.processor_threads = processor_threads;
     packet.robot_type = robot_type;
+    packet.total_operation_distance = total_operation_distance;
     mav_array_memcpy(packet.software_version, software_version, sizeof(char)*16);
     mav_array_memcpy(packet.software_install_date, software_install_date, sizeof(char)*12);
     mav_array_memcpy(packet.computer_name, computer_name, sizeof(char)*32);
@@ -245,10 +251,11 @@ static inline uint16_t mavlink_msg_onboard_computer_info_pack(uint8_t system_id,
  * @param cuda_version  CUDA toolkit version (e.g. 12.6.11). Empty string if CUDA not installed.
  * @param jetpack_version  NVIDIA JetPack SDK version (e.g. 6.1). Derived from installed nvidia-jetpack package. Empty string on non-Jetson platforms.
  * @param robot_serial_number  Robot serial number (format XX#####YY, e.g. SN55555BB). Read from ~/records/config/robot_serial_number. Empty string if not provisioned.
+ * @param total_operation_distance [cm] Cumulative distance travelled in centimetres across all boots, all directions added up. Persisted across reboots.
  * @return length of the message in bytes (excluding serial stream start sign)
  */
 static inline uint16_t mavlink_msg_onboard_computer_info_pack_status(uint8_t system_id, uint8_t component_id, mavlink_status_t *_status, mavlink_message_t* msg,
-                               uint64_t time_usec, uint64_t uid, uint32_t total_memory, uint32_t total_storage, uint32_t total_operation_time, uint32_t boot_count, uint16_t processor_speed, uint8_t processor_cores, uint8_t processor_threads, uint8_t robot_type, const char *software_version, const char *software_install_date, const char *computer_name, const char *processor_model, const char *architecture, const char *mac_address, const char *ip_address, const char *os_distro, const char *kernel_version, const char *ros_distro, const char *l4t_version, const char *cuda_version, const char *jetpack_version, const char *robot_serial_number)
+                               uint64_t time_usec, uint64_t uid, uint32_t total_memory, uint32_t total_storage, uint32_t total_operation_time, uint32_t boot_count, uint16_t processor_speed, uint8_t processor_cores, uint8_t processor_threads, uint8_t robot_type, const char *software_version, const char *software_install_date, const char *computer_name, const char *processor_model, const char *architecture, const char *mac_address, const char *ip_address, const char *os_distro, const char *kernel_version, const char *ros_distro, const char *l4t_version, const char *cuda_version, const char *jetpack_version, const char *robot_serial_number, uint32_t total_operation_distance)
 {
 #if MAVLINK_NEED_BYTE_SWAP || !MAVLINK_ALIGNED_FIELDS
     char buf[MAVLINK_MSG_ID_ONBOARD_COMPUTER_INFO_LEN];
@@ -262,6 +269,7 @@ static inline uint16_t mavlink_msg_onboard_computer_info_pack_status(uint8_t sys
     _mav_put_uint8_t(buf, 34, processor_cores);
     _mav_put_uint8_t(buf, 35, processor_threads);
     _mav_put_uint8_t(buf, 36, robot_type);
+    _mav_put_uint32_t(buf, 250, total_operation_distance);
     _mav_put_char_array(buf, 37, software_version, 16);
     _mav_put_char_array(buf, 53, software_install_date, 12);
     _mav_put_char_array(buf, 65, computer_name, 32);
@@ -289,6 +297,7 @@ static inline uint16_t mavlink_msg_onboard_computer_info_pack_status(uint8_t sys
     packet.processor_cores = processor_cores;
     packet.processor_threads = processor_threads;
     packet.robot_type = robot_type;
+    packet.total_operation_distance = total_operation_distance;
     mav_array_memcpy(packet.software_version, software_version, sizeof(char)*16);
     mav_array_memcpy(packet.software_install_date, software_install_date, sizeof(char)*12);
     mav_array_memcpy(packet.computer_name, computer_name, sizeof(char)*32);
@@ -344,11 +353,12 @@ static inline uint16_t mavlink_msg_onboard_computer_info_pack_status(uint8_t sys
  * @param cuda_version  CUDA toolkit version (e.g. 12.6.11). Empty string if CUDA not installed.
  * @param jetpack_version  NVIDIA JetPack SDK version (e.g. 6.1). Derived from installed nvidia-jetpack package. Empty string on non-Jetson platforms.
  * @param robot_serial_number  Robot serial number (format XX#####YY, e.g. SN55555BB). Read from ~/records/config/robot_serial_number. Empty string if not provisioned.
+ * @param total_operation_distance [cm] Cumulative distance travelled in centimetres across all boots, all directions added up. Persisted across reboots.
  * @return length of the message in bytes (excluding serial stream start sign)
  */
 static inline uint16_t mavlink_msg_onboard_computer_info_pack_chan(uint8_t system_id, uint8_t component_id, uint8_t chan,
                                mavlink_message_t* msg,
-                                   uint64_t time_usec,uint64_t uid,uint32_t total_memory,uint32_t total_storage,uint32_t total_operation_time,uint32_t boot_count,uint16_t processor_speed,uint8_t processor_cores,uint8_t processor_threads,uint8_t robot_type,const char *software_version,const char *software_install_date,const char *computer_name,const char *processor_model,const char *architecture,const char *mac_address,const char *ip_address,const char *os_distro,const char *kernel_version,const char *ros_distro,const char *l4t_version,const char *cuda_version,const char *jetpack_version,const char *robot_serial_number)
+                                   uint64_t time_usec,uint64_t uid,uint32_t total_memory,uint32_t total_storage,uint32_t total_operation_time,uint32_t boot_count,uint16_t processor_speed,uint8_t processor_cores,uint8_t processor_threads,uint8_t robot_type,const char *software_version,const char *software_install_date,const char *computer_name,const char *processor_model,const char *architecture,const char *mac_address,const char *ip_address,const char *os_distro,const char *kernel_version,const char *ros_distro,const char *l4t_version,const char *cuda_version,const char *jetpack_version,const char *robot_serial_number,uint32_t total_operation_distance)
 {
 #if MAVLINK_NEED_BYTE_SWAP || !MAVLINK_ALIGNED_FIELDS
     char buf[MAVLINK_MSG_ID_ONBOARD_COMPUTER_INFO_LEN];
@@ -362,6 +372,7 @@ static inline uint16_t mavlink_msg_onboard_computer_info_pack_chan(uint8_t syste
     _mav_put_uint8_t(buf, 34, processor_cores);
     _mav_put_uint8_t(buf, 35, processor_threads);
     _mav_put_uint8_t(buf, 36, robot_type);
+    _mav_put_uint32_t(buf, 250, total_operation_distance);
     _mav_put_char_array(buf, 37, software_version, 16);
     _mav_put_char_array(buf, 53, software_install_date, 12);
     _mav_put_char_array(buf, 65, computer_name, 32);
@@ -389,6 +400,7 @@ static inline uint16_t mavlink_msg_onboard_computer_info_pack_chan(uint8_t syste
     packet.processor_cores = processor_cores;
     packet.processor_threads = processor_threads;
     packet.robot_type = robot_type;
+    packet.total_operation_distance = total_operation_distance;
     mav_array_memcpy(packet.software_version, software_version, sizeof(char)*16);
     mav_array_memcpy(packet.software_install_date, software_install_date, sizeof(char)*12);
     mav_array_memcpy(packet.computer_name, computer_name, sizeof(char)*32);
@@ -420,7 +432,7 @@ static inline uint16_t mavlink_msg_onboard_computer_info_pack_chan(uint8_t syste
  */
 static inline uint16_t mavlink_msg_onboard_computer_info_encode(uint8_t system_id, uint8_t component_id, mavlink_message_t* msg, const mavlink_onboard_computer_info_t* onboard_computer_info)
 {
-    return mavlink_msg_onboard_computer_info_pack(system_id, component_id, msg, onboard_computer_info->time_usec, onboard_computer_info->uid, onboard_computer_info->total_memory, onboard_computer_info->total_storage, onboard_computer_info->total_operation_time, onboard_computer_info->boot_count, onboard_computer_info->processor_speed, onboard_computer_info->processor_cores, onboard_computer_info->processor_threads, onboard_computer_info->robot_type, onboard_computer_info->software_version, onboard_computer_info->software_install_date, onboard_computer_info->computer_name, onboard_computer_info->processor_model, onboard_computer_info->architecture, onboard_computer_info->mac_address, onboard_computer_info->ip_address, onboard_computer_info->os_distro, onboard_computer_info->kernel_version, onboard_computer_info->ros_distro, onboard_computer_info->l4t_version, onboard_computer_info->cuda_version, onboard_computer_info->jetpack_version, onboard_computer_info->robot_serial_number);
+    return mavlink_msg_onboard_computer_info_pack(system_id, component_id, msg, onboard_computer_info->time_usec, onboard_computer_info->uid, onboard_computer_info->total_memory, onboard_computer_info->total_storage, onboard_computer_info->total_operation_time, onboard_computer_info->boot_count, onboard_computer_info->processor_speed, onboard_computer_info->processor_cores, onboard_computer_info->processor_threads, onboard_computer_info->robot_type, onboard_computer_info->software_version, onboard_computer_info->software_install_date, onboard_computer_info->computer_name, onboard_computer_info->processor_model, onboard_computer_info->architecture, onboard_computer_info->mac_address, onboard_computer_info->ip_address, onboard_computer_info->os_distro, onboard_computer_info->kernel_version, onboard_computer_info->ros_distro, onboard_computer_info->l4t_version, onboard_computer_info->cuda_version, onboard_computer_info->jetpack_version, onboard_computer_info->robot_serial_number, onboard_computer_info->total_operation_distance);
 }
 
 /**
@@ -434,7 +446,7 @@ static inline uint16_t mavlink_msg_onboard_computer_info_encode(uint8_t system_i
  */
 static inline uint16_t mavlink_msg_onboard_computer_info_encode_chan(uint8_t system_id, uint8_t component_id, uint8_t chan, mavlink_message_t* msg, const mavlink_onboard_computer_info_t* onboard_computer_info)
 {
-    return mavlink_msg_onboard_computer_info_pack_chan(system_id, component_id, chan, msg, onboard_computer_info->time_usec, onboard_computer_info->uid, onboard_computer_info->total_memory, onboard_computer_info->total_storage, onboard_computer_info->total_operation_time, onboard_computer_info->boot_count, onboard_computer_info->processor_speed, onboard_computer_info->processor_cores, onboard_computer_info->processor_threads, onboard_computer_info->robot_type, onboard_computer_info->software_version, onboard_computer_info->software_install_date, onboard_computer_info->computer_name, onboard_computer_info->processor_model, onboard_computer_info->architecture, onboard_computer_info->mac_address, onboard_computer_info->ip_address, onboard_computer_info->os_distro, onboard_computer_info->kernel_version, onboard_computer_info->ros_distro, onboard_computer_info->l4t_version, onboard_computer_info->cuda_version, onboard_computer_info->jetpack_version, onboard_computer_info->robot_serial_number);
+    return mavlink_msg_onboard_computer_info_pack_chan(system_id, component_id, chan, msg, onboard_computer_info->time_usec, onboard_computer_info->uid, onboard_computer_info->total_memory, onboard_computer_info->total_storage, onboard_computer_info->total_operation_time, onboard_computer_info->boot_count, onboard_computer_info->processor_speed, onboard_computer_info->processor_cores, onboard_computer_info->processor_threads, onboard_computer_info->robot_type, onboard_computer_info->software_version, onboard_computer_info->software_install_date, onboard_computer_info->computer_name, onboard_computer_info->processor_model, onboard_computer_info->architecture, onboard_computer_info->mac_address, onboard_computer_info->ip_address, onboard_computer_info->os_distro, onboard_computer_info->kernel_version, onboard_computer_info->ros_distro, onboard_computer_info->l4t_version, onboard_computer_info->cuda_version, onboard_computer_info->jetpack_version, onboard_computer_info->robot_serial_number, onboard_computer_info->total_operation_distance);
 }
 
 /**
@@ -448,7 +460,7 @@ static inline uint16_t mavlink_msg_onboard_computer_info_encode_chan(uint8_t sys
  */
 static inline uint16_t mavlink_msg_onboard_computer_info_encode_status(uint8_t system_id, uint8_t component_id, mavlink_status_t* _status, mavlink_message_t* msg, const mavlink_onboard_computer_info_t* onboard_computer_info)
 {
-    return mavlink_msg_onboard_computer_info_pack_status(system_id, component_id, _status, msg,  onboard_computer_info->time_usec, onboard_computer_info->uid, onboard_computer_info->total_memory, onboard_computer_info->total_storage, onboard_computer_info->total_operation_time, onboard_computer_info->boot_count, onboard_computer_info->processor_speed, onboard_computer_info->processor_cores, onboard_computer_info->processor_threads, onboard_computer_info->robot_type, onboard_computer_info->software_version, onboard_computer_info->software_install_date, onboard_computer_info->computer_name, onboard_computer_info->processor_model, onboard_computer_info->architecture, onboard_computer_info->mac_address, onboard_computer_info->ip_address, onboard_computer_info->os_distro, onboard_computer_info->kernel_version, onboard_computer_info->ros_distro, onboard_computer_info->l4t_version, onboard_computer_info->cuda_version, onboard_computer_info->jetpack_version, onboard_computer_info->robot_serial_number);
+    return mavlink_msg_onboard_computer_info_pack_status(system_id, component_id, _status, msg,  onboard_computer_info->time_usec, onboard_computer_info->uid, onboard_computer_info->total_memory, onboard_computer_info->total_storage, onboard_computer_info->total_operation_time, onboard_computer_info->boot_count, onboard_computer_info->processor_speed, onboard_computer_info->processor_cores, onboard_computer_info->processor_threads, onboard_computer_info->robot_type, onboard_computer_info->software_version, onboard_computer_info->software_install_date, onboard_computer_info->computer_name, onboard_computer_info->processor_model, onboard_computer_info->architecture, onboard_computer_info->mac_address, onboard_computer_info->ip_address, onboard_computer_info->os_distro, onboard_computer_info->kernel_version, onboard_computer_info->ros_distro, onboard_computer_info->l4t_version, onboard_computer_info->cuda_version, onboard_computer_info->jetpack_version, onboard_computer_info->robot_serial_number, onboard_computer_info->total_operation_distance);
 }
 
 /**
@@ -479,10 +491,11 @@ static inline uint16_t mavlink_msg_onboard_computer_info_encode_status(uint8_t s
  * @param cuda_version  CUDA toolkit version (e.g. 12.6.11). Empty string if CUDA not installed.
  * @param jetpack_version  NVIDIA JetPack SDK version (e.g. 6.1). Derived from installed nvidia-jetpack package. Empty string on non-Jetson platforms.
  * @param robot_serial_number  Robot serial number (format XX#####YY, e.g. SN55555BB). Read from ~/records/config/robot_serial_number. Empty string if not provisioned.
+ * @param total_operation_distance [cm] Cumulative distance travelled in centimetres across all boots, all directions added up. Persisted across reboots.
  */
 #ifdef MAVLINK_USE_CONVENIENCE_FUNCTIONS
 
-static inline void mavlink_msg_onboard_computer_info_send(mavlink_channel_t chan, uint64_t time_usec, uint64_t uid, uint32_t total_memory, uint32_t total_storage, uint32_t total_operation_time, uint32_t boot_count, uint16_t processor_speed, uint8_t processor_cores, uint8_t processor_threads, uint8_t robot_type, const char *software_version, const char *software_install_date, const char *computer_name, const char *processor_model, const char *architecture, const char *mac_address, const char *ip_address, const char *os_distro, const char *kernel_version, const char *ros_distro, const char *l4t_version, const char *cuda_version, const char *jetpack_version, const char *robot_serial_number)
+static inline void mavlink_msg_onboard_computer_info_send(mavlink_channel_t chan, uint64_t time_usec, uint64_t uid, uint32_t total_memory, uint32_t total_storage, uint32_t total_operation_time, uint32_t boot_count, uint16_t processor_speed, uint8_t processor_cores, uint8_t processor_threads, uint8_t robot_type, const char *software_version, const char *software_install_date, const char *computer_name, const char *processor_model, const char *architecture, const char *mac_address, const char *ip_address, const char *os_distro, const char *kernel_version, const char *ros_distro, const char *l4t_version, const char *cuda_version, const char *jetpack_version, const char *robot_serial_number, uint32_t total_operation_distance)
 {
 #if MAVLINK_NEED_BYTE_SWAP || !MAVLINK_ALIGNED_FIELDS
     char buf[MAVLINK_MSG_ID_ONBOARD_COMPUTER_INFO_LEN];
@@ -496,6 +509,7 @@ static inline void mavlink_msg_onboard_computer_info_send(mavlink_channel_t chan
     _mav_put_uint8_t(buf, 34, processor_cores);
     _mav_put_uint8_t(buf, 35, processor_threads);
     _mav_put_uint8_t(buf, 36, robot_type);
+    _mav_put_uint32_t(buf, 250, total_operation_distance);
     _mav_put_char_array(buf, 37, software_version, 16);
     _mav_put_char_array(buf, 53, software_install_date, 12);
     _mav_put_char_array(buf, 65, computer_name, 32);
@@ -523,6 +537,7 @@ static inline void mavlink_msg_onboard_computer_info_send(mavlink_channel_t chan
     packet.processor_cores = processor_cores;
     packet.processor_threads = processor_threads;
     packet.robot_type = robot_type;
+    packet.total_operation_distance = total_operation_distance;
     mav_array_memcpy(packet.software_version, software_version, sizeof(char)*16);
     mav_array_memcpy(packet.software_install_date, software_install_date, sizeof(char)*12);
     mav_array_memcpy(packet.computer_name, computer_name, sizeof(char)*32);
@@ -549,7 +564,7 @@ static inline void mavlink_msg_onboard_computer_info_send(mavlink_channel_t chan
 static inline void mavlink_msg_onboard_computer_info_send_struct(mavlink_channel_t chan, const mavlink_onboard_computer_info_t* onboard_computer_info)
 {
 #if MAVLINK_NEED_BYTE_SWAP || !MAVLINK_ALIGNED_FIELDS
-    mavlink_msg_onboard_computer_info_send(chan, onboard_computer_info->time_usec, onboard_computer_info->uid, onboard_computer_info->total_memory, onboard_computer_info->total_storage, onboard_computer_info->total_operation_time, onboard_computer_info->boot_count, onboard_computer_info->processor_speed, onboard_computer_info->processor_cores, onboard_computer_info->processor_threads, onboard_computer_info->robot_type, onboard_computer_info->software_version, onboard_computer_info->software_install_date, onboard_computer_info->computer_name, onboard_computer_info->processor_model, onboard_computer_info->architecture, onboard_computer_info->mac_address, onboard_computer_info->ip_address, onboard_computer_info->os_distro, onboard_computer_info->kernel_version, onboard_computer_info->ros_distro, onboard_computer_info->l4t_version, onboard_computer_info->cuda_version, onboard_computer_info->jetpack_version, onboard_computer_info->robot_serial_number);
+    mavlink_msg_onboard_computer_info_send(chan, onboard_computer_info->time_usec, onboard_computer_info->uid, onboard_computer_info->total_memory, onboard_computer_info->total_storage, onboard_computer_info->total_operation_time, onboard_computer_info->boot_count, onboard_computer_info->processor_speed, onboard_computer_info->processor_cores, onboard_computer_info->processor_threads, onboard_computer_info->robot_type, onboard_computer_info->software_version, onboard_computer_info->software_install_date, onboard_computer_info->computer_name, onboard_computer_info->processor_model, onboard_computer_info->architecture, onboard_computer_info->mac_address, onboard_computer_info->ip_address, onboard_computer_info->os_distro, onboard_computer_info->kernel_version, onboard_computer_info->ros_distro, onboard_computer_info->l4t_version, onboard_computer_info->cuda_version, onboard_computer_info->jetpack_version, onboard_computer_info->robot_serial_number, onboard_computer_info->total_operation_distance);
 #else
     _mav_finalize_message_chan_send(chan, MAVLINK_MSG_ID_ONBOARD_COMPUTER_INFO, (const char *)onboard_computer_info, MAVLINK_MSG_ID_ONBOARD_COMPUTER_INFO_MIN_LEN, MAVLINK_MSG_ID_ONBOARD_COMPUTER_INFO_LEN, MAVLINK_MSG_ID_ONBOARD_COMPUTER_INFO_CRC);
 #endif
@@ -563,7 +578,7 @@ static inline void mavlink_msg_onboard_computer_info_send_struct(mavlink_channel
   is usually the receive buffer for the channel, and allows a reply to an
   incoming message with minimum stack space usage.
  */
-static inline void mavlink_msg_onboard_computer_info_send_buf(mavlink_message_t *msgbuf, mavlink_channel_t chan,  uint64_t time_usec, uint64_t uid, uint32_t total_memory, uint32_t total_storage, uint32_t total_operation_time, uint32_t boot_count, uint16_t processor_speed, uint8_t processor_cores, uint8_t processor_threads, uint8_t robot_type, const char *software_version, const char *software_install_date, const char *computer_name, const char *processor_model, const char *architecture, const char *mac_address, const char *ip_address, const char *os_distro, const char *kernel_version, const char *ros_distro, const char *l4t_version, const char *cuda_version, const char *jetpack_version, const char *robot_serial_number)
+static inline void mavlink_msg_onboard_computer_info_send_buf(mavlink_message_t *msgbuf, mavlink_channel_t chan,  uint64_t time_usec, uint64_t uid, uint32_t total_memory, uint32_t total_storage, uint32_t total_operation_time, uint32_t boot_count, uint16_t processor_speed, uint8_t processor_cores, uint8_t processor_threads, uint8_t robot_type, const char *software_version, const char *software_install_date, const char *computer_name, const char *processor_model, const char *architecture, const char *mac_address, const char *ip_address, const char *os_distro, const char *kernel_version, const char *ros_distro, const char *l4t_version, const char *cuda_version, const char *jetpack_version, const char *robot_serial_number, uint32_t total_operation_distance)
 {
 #if MAVLINK_NEED_BYTE_SWAP || !MAVLINK_ALIGNED_FIELDS
     char *buf = (char *)msgbuf;
@@ -577,6 +592,7 @@ static inline void mavlink_msg_onboard_computer_info_send_buf(mavlink_message_t 
     _mav_put_uint8_t(buf, 34, processor_cores);
     _mav_put_uint8_t(buf, 35, processor_threads);
     _mav_put_uint8_t(buf, 36, robot_type);
+    _mav_put_uint32_t(buf, 250, total_operation_distance);
     _mav_put_char_array(buf, 37, software_version, 16);
     _mav_put_char_array(buf, 53, software_install_date, 12);
     _mav_put_char_array(buf, 65, computer_name, 32);
@@ -604,6 +620,7 @@ static inline void mavlink_msg_onboard_computer_info_send_buf(mavlink_message_t 
     packet->processor_cores = processor_cores;
     packet->processor_threads = processor_threads;
     packet->robot_type = robot_type;
+    packet->total_operation_distance = total_operation_distance;
     mav_array_memcpy(packet->software_version, software_version, sizeof(char)*16);
     mav_array_memcpy(packet->software_install_date, software_install_date, sizeof(char)*12);
     mav_array_memcpy(packet->computer_name, computer_name, sizeof(char)*32);
@@ -869,6 +886,16 @@ static inline uint16_t mavlink_msg_onboard_computer_info_get_robot_serial_number
 }
 
 /**
+ * @brief Get field total_operation_distance from onboard_computer_info message
+ *
+ * @return [cm] Cumulative distance travelled in centimetres across all boots, all directions added up. Persisted across reboots.
+ */
+static inline uint32_t mavlink_msg_onboard_computer_info_get_total_operation_distance(const mavlink_message_t* msg)
+{
+    return _MAV_RETURN_uint32_t(msg,  250);
+}
+
+/**
  * @brief Decode a onboard_computer_info message into a struct
  *
  * @param msg The message to decode
@@ -901,6 +928,7 @@ static inline void mavlink_msg_onboard_computer_info_decode(const mavlink_messag
     mavlink_msg_onboard_computer_info_get_cuda_version(msg, onboard_computer_info->cuda_version);
     mavlink_msg_onboard_computer_info_get_jetpack_version(msg, onboard_computer_info->jetpack_version);
     mavlink_msg_onboard_computer_info_get_robot_serial_number(msg, onboard_computer_info->robot_serial_number);
+    onboard_computer_info->total_operation_distance = mavlink_msg_onboard_computer_info_get_total_operation_distance(msg);
 #else
         uint8_t len = msg->len < MAVLINK_MSG_ID_ONBOARD_COMPUTER_INFO_LEN? msg->len : MAVLINK_MSG_ID_ONBOARD_COMPUTER_INFO_LEN;
         memset(onboard_computer_info, 0, MAVLINK_MSG_ID_ONBOARD_COMPUTER_INFO_LEN);

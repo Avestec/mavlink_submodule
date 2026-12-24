@@ -1642,7 +1642,7 @@ static void mavlink_test_onboard_computer_info(uint8_t system_id, uint8_t compon
         uint8_t buffer[MAVLINK_MAX_PACKET_LEN];
         uint16_t i;
     mavlink_onboard_computer_info_t packet_in = {
-        93372036854775807ULL,93372036854776311ULL,963498296,963498504,963498712,963498920,18899,235,46,113,"LMNOPQRSTUVWXYZ","BCDEFGHIJKL","NOPQRSTUVWXYZABCDEFGHIJKLMNOPQR","TUVWXYZABCDEFGHIJKLMNOP","RSTUVWX","ZABCDEFGHIJKLMNOP","RSTUVWXYZABCDEF","HIJKLMNOPQRSTUV","XYZABCDEFGHIJKLMNOPQRST","VWXYZAB","DEFGHIJKL","NOPQRSTUV","XYZABCD","FGHIJKLMNO"
+        93372036854775807ULL,93372036854776311ULL,963498296,963498504,963498712,963498920,18899,235,46,113,"LMNOPQRSTUVWXYZ","BCDEFGHIJKL","NOPQRSTUVWXYZABCDEFGHIJKLMNOPQR","TUVWXYZABCDEFGHIJKLMNOP","RSTUVWX","ZABCDEFGHIJKLMNOP","RSTUVWXYZABCDEF","HIJKLMNOPQRSTUV","XYZABCDEFGHIJKLMNOPQRST","VWXYZAB","DEFGHIJKL","NOPQRSTUV","XYZABCD","FGHIJKLMNO",963510464
     };
     mavlink_onboard_computer_info_t packet1, packet2;
         memset(&packet1, 0, sizeof(packet1));
@@ -1656,6 +1656,7 @@ static void mavlink_test_onboard_computer_info(uint8_t system_id, uint8_t compon
         packet1.processor_cores = packet_in.processor_cores;
         packet1.processor_threads = packet_in.processor_threads;
         packet1.robot_type = packet_in.robot_type;
+        packet1.total_operation_distance = packet_in.total_operation_distance;
         
         mav_array_memcpy(packet1.software_version, packet_in.software_version, sizeof(char)*16);
         mav_array_memcpy(packet1.software_install_date, packet_in.software_install_date, sizeof(char)*12);
@@ -1684,12 +1685,12 @@ static void mavlink_test_onboard_computer_info(uint8_t system_id, uint8_t compon
         MAVLINK_ASSERT(memcmp(&packet1, &packet2, sizeof(packet1)) == 0);
 
         memset(&packet2, 0, sizeof(packet2));
-    mavlink_msg_onboard_computer_info_pack(system_id, component_id, &msg , packet1.time_usec , packet1.uid , packet1.total_memory , packet1.total_storage , packet1.total_operation_time , packet1.boot_count , packet1.processor_speed , packet1.processor_cores , packet1.processor_threads , packet1.robot_type , packet1.software_version , packet1.software_install_date , packet1.computer_name , packet1.processor_model , packet1.architecture , packet1.mac_address , packet1.ip_address , packet1.os_distro , packet1.kernel_version , packet1.ros_distro , packet1.l4t_version , packet1.cuda_version , packet1.jetpack_version , packet1.robot_serial_number );
+    mavlink_msg_onboard_computer_info_pack(system_id, component_id, &msg , packet1.time_usec , packet1.uid , packet1.total_memory , packet1.total_storage , packet1.total_operation_time , packet1.boot_count , packet1.processor_speed , packet1.processor_cores , packet1.processor_threads , packet1.robot_type , packet1.software_version , packet1.software_install_date , packet1.computer_name , packet1.processor_model , packet1.architecture , packet1.mac_address , packet1.ip_address , packet1.os_distro , packet1.kernel_version , packet1.ros_distro , packet1.l4t_version , packet1.cuda_version , packet1.jetpack_version , packet1.robot_serial_number , packet1.total_operation_distance );
     mavlink_msg_onboard_computer_info_decode(&msg, &packet2);
         MAVLINK_ASSERT(memcmp(&packet1, &packet2, sizeof(packet1)) == 0);
 
         memset(&packet2, 0, sizeof(packet2));
-    mavlink_msg_onboard_computer_info_pack_chan(system_id, component_id, MAVLINK_COMM_0, &msg , packet1.time_usec , packet1.uid , packet1.total_memory , packet1.total_storage , packet1.total_operation_time , packet1.boot_count , packet1.processor_speed , packet1.processor_cores , packet1.processor_threads , packet1.robot_type , packet1.software_version , packet1.software_install_date , packet1.computer_name , packet1.processor_model , packet1.architecture , packet1.mac_address , packet1.ip_address , packet1.os_distro , packet1.kernel_version , packet1.ros_distro , packet1.l4t_version , packet1.cuda_version , packet1.jetpack_version , packet1.robot_serial_number );
+    mavlink_msg_onboard_computer_info_pack_chan(system_id, component_id, MAVLINK_COMM_0, &msg , packet1.time_usec , packet1.uid , packet1.total_memory , packet1.total_storage , packet1.total_operation_time , packet1.boot_count , packet1.processor_speed , packet1.processor_cores , packet1.processor_threads , packet1.robot_type , packet1.software_version , packet1.software_install_date , packet1.computer_name , packet1.processor_model , packet1.architecture , packet1.mac_address , packet1.ip_address , packet1.os_distro , packet1.kernel_version , packet1.ros_distro , packet1.l4t_version , packet1.cuda_version , packet1.jetpack_version , packet1.robot_serial_number , packet1.total_operation_distance );
     mavlink_msg_onboard_computer_info_decode(&msg, &packet2);
         MAVLINK_ASSERT(memcmp(&packet1, &packet2, sizeof(packet1)) == 0);
 
@@ -1702,7 +1703,7 @@ static void mavlink_test_onboard_computer_info(uint8_t system_id, uint8_t compon
         MAVLINK_ASSERT(memcmp(&packet1, &packet2, sizeof(packet1)) == 0);
         
         memset(&packet2, 0, sizeof(packet2));
-    mavlink_msg_onboard_computer_info_send(MAVLINK_COMM_1 , packet1.time_usec , packet1.uid , packet1.total_memory , packet1.total_storage , packet1.total_operation_time , packet1.boot_count , packet1.processor_speed , packet1.processor_cores , packet1.processor_threads , packet1.robot_type , packet1.software_version , packet1.software_install_date , packet1.computer_name , packet1.processor_model , packet1.architecture , packet1.mac_address , packet1.ip_address , packet1.os_distro , packet1.kernel_version , packet1.ros_distro , packet1.l4t_version , packet1.cuda_version , packet1.jetpack_version , packet1.robot_serial_number );
+    mavlink_msg_onboard_computer_info_send(MAVLINK_COMM_1 , packet1.time_usec , packet1.uid , packet1.total_memory , packet1.total_storage , packet1.total_operation_time , packet1.boot_count , packet1.processor_speed , packet1.processor_cores , packet1.processor_threads , packet1.robot_type , packet1.software_version , packet1.software_install_date , packet1.computer_name , packet1.processor_model , packet1.architecture , packet1.mac_address , packet1.ip_address , packet1.os_distro , packet1.kernel_version , packet1.ros_distro , packet1.l4t_version , packet1.cuda_version , packet1.jetpack_version , packet1.robot_serial_number , packet1.total_operation_distance );
     mavlink_msg_onboard_computer_info_decode(last_msg, &packet2);
         MAVLINK_ASSERT(memcmp(&packet1, &packet2, sizeof(packet1)) == 0);
 
@@ -2363,6 +2364,65 @@ static void mavlink_test_firmware_update_status(uint8_t system_id, uint8_t compo
 #endif
 }
 
+static void mavlink_test_avestec_dialect_version(uint8_t system_id, uint8_t component_id, mavlink_message_t *last_msg)
+{
+#ifdef MAVLINK_STATUS_FLAG_OUT_MAVLINK1
+    mavlink_status_t *status = mavlink_get_channel_status(MAVLINK_COMM_0);
+        if ((status->flags & MAVLINK_STATUS_FLAG_OUT_MAVLINK1) && MAVLINK_MSG_ID_AVESTEC_DIALECT_VERSION >= 256) {
+            return;
+        }
+#endif
+    mavlink_message_t msg;
+        uint8_t buffer[MAVLINK_MAX_PACKET_LEN];
+        uint16_t i;
+    mavlink_avestec_dialect_version_t packet_in = {
+        963497464
+    };
+    mavlink_avestec_dialect_version_t packet1, packet2;
+        memset(&packet1, 0, sizeof(packet1));
+        packet1.version = packet_in.version;
+        
+        
+#ifdef MAVLINK_STATUS_FLAG_OUT_MAVLINK1
+        if (status->flags & MAVLINK_STATUS_FLAG_OUT_MAVLINK1) {
+           // cope with extensions
+           memset(MAVLINK_MSG_ID_AVESTEC_DIALECT_VERSION_MIN_LEN + (char *)&packet1, 0, sizeof(packet1)-MAVLINK_MSG_ID_AVESTEC_DIALECT_VERSION_MIN_LEN);
+        }
+#endif
+        memset(&packet2, 0, sizeof(packet2));
+    mavlink_msg_avestec_dialect_version_encode(system_id, component_id, &msg, &packet1);
+    mavlink_msg_avestec_dialect_version_decode(&msg, &packet2);
+        MAVLINK_ASSERT(memcmp(&packet1, &packet2, sizeof(packet1)) == 0);
+
+        memset(&packet2, 0, sizeof(packet2));
+    mavlink_msg_avestec_dialect_version_pack(system_id, component_id, &msg , packet1.version );
+    mavlink_msg_avestec_dialect_version_decode(&msg, &packet2);
+        MAVLINK_ASSERT(memcmp(&packet1, &packet2, sizeof(packet1)) == 0);
+
+        memset(&packet2, 0, sizeof(packet2));
+    mavlink_msg_avestec_dialect_version_pack_chan(system_id, component_id, MAVLINK_COMM_0, &msg , packet1.version );
+    mavlink_msg_avestec_dialect_version_decode(&msg, &packet2);
+        MAVLINK_ASSERT(memcmp(&packet1, &packet2, sizeof(packet1)) == 0);
+
+        memset(&packet2, 0, sizeof(packet2));
+        mavlink_msg_to_send_buffer(buffer, &msg);
+        for (i=0; i<mavlink_msg_get_send_buffer_length(&msg); i++) {
+            comm_send_ch(MAVLINK_COMM_0, buffer[i]);
+        }
+    mavlink_msg_avestec_dialect_version_decode(last_msg, &packet2);
+        MAVLINK_ASSERT(memcmp(&packet1, &packet2, sizeof(packet1)) == 0);
+        
+        memset(&packet2, 0, sizeof(packet2));
+    mavlink_msg_avestec_dialect_version_send(MAVLINK_COMM_1 , packet1.version );
+    mavlink_msg_avestec_dialect_version_decode(last_msg, &packet2);
+        MAVLINK_ASSERT(memcmp(&packet1, &packet2, sizeof(packet1)) == 0);
+
+#ifdef MAVLINK_HAVE_GET_MESSAGE_INFO
+    MAVLINK_ASSERT(mavlink_get_message_info_by_name("AVESTEC_DIALECT_VERSION") != NULL);
+    MAVLINK_ASSERT(mavlink_get_message_info_by_id(MAVLINK_MSG_ID_AVESTEC_DIALECT_VERSION) != NULL);
+#endif
+}
+
 static void mavlink_test_SKYRON(uint8_t system_id, uint8_t component_id, mavlink_message_t *last_msg)
 {
     mavlink_test_sensor_status(system_id, component_id, last_msg);
@@ -2402,6 +2462,7 @@ static void mavlink_test_SKYRON(uint8_t system_id, uint8_t component_id, mavlink
     mavlink_test_firmware_update_cmd(system_id, component_id, last_msg);
     mavlink_test_firmware_data(system_id, component_id, last_msg);
     mavlink_test_firmware_update_status(system_id, component_id, last_msg);
+    mavlink_test_avestec_dialect_version(system_id, component_id, last_msg);
 }
 
 #ifdef __cplusplus
